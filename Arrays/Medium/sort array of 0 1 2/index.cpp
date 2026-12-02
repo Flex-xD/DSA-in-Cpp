@@ -1,18 +1,17 @@
 #include <bits/stdc++.h>
 using namespace std;
 
-void sortArray012 (vector <int> &a , int n) {
-    int low = 0 , mid = 0 , high = n - 1;
-    while (mid <= high) {
-        if (a[mid] == 0) {
-            swap(a[low] , a[mid]);
-            low++;
-            mid++;
-        } else if (a[mid] == 1) {
-            mid++;
-        } else {
-            swap(a[mid] , a[high]);
-            high--;
+vector <int> findLeadersInArray (vector <int> a) {
+    int n = a.size();
+    int maxi = INT_MIN;
+    vector <int> ans;
+    for (int i = n - 1 ; i >= 0 ; i--) {
+        if (maxi < a[i]) {
+            maxi = a[i];
+            ans.push_back(ans[i]);
         }
     }
+
+    return ans;
+    
 }
